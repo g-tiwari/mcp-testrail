@@ -8,9 +8,27 @@ Works with **any TestRail setup** — standard cloud/self-hosted instances (API 
 
 ## Quick Start
 
-```bash
-npx -y @g-tiwari/mcp-testrail
+Add to your MCP client config (Claude Desktop, Claude Code, Kiro, Cursor, Windsurf — see [IDE Configuration](#ide--ai-assistant-configuration) below):
+
+```json
+{
+  "mcpServers": {
+    "testrail": {
+      "command": "npx",
+      "args": ["-y", "@g-tiwari/mcp-testrail"],
+      "env": {
+        "TESTRAIL_URL": "https://yourcompany.testrail.com",
+        "TESTRAIL_EMAIL": "your@email.com",
+        "TESTRAIL_API_KEY": "your-api-key"
+      }
+    }
+  }
+}
 ```
+
+That's it. Restart your MCP client and start asking it to manage TestRail.
+
+> **Enterprise SSO?** Replace the API key env vars with `"TESTRAIL_COOKIE_PATH": "~/path/to/cookies.txt"` — see [Authentication](#authentication) for all options. You can also add optional env vars like `TESTRAIL_PROJECT_IDS`, `TESTRAIL_TOOLSETS`, and `TESTRAIL_READ_ONLY_MODE` to the same `env` block — see [Environment Variables](#environment-variables).
 
 ## Authentication
 
