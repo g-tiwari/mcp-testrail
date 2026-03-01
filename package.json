@@ -1,0 +1,59 @@
+{
+  "name": "@g-tiwari/mcp-testrail",
+  "version": "1.0.0",
+  "description": "MCP server for the TestRail API - test management for AI assistants",
+  "license": "MIT",
+  "type": "module",
+  "bin": "./build/src/index.js",
+  "main": "./build/src/index.js",
+  "files": [
+    "build/src",
+    "LICENSE",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/g-tiwari/mcp-testrail.git"
+  },
+  "homepage": "https://github.com/g-tiwari/mcp-testrail#readme",
+  "bugs": {
+    "url": "https://github.com/g-tiwari/mcp-testrail/issues"
+  },
+  "author": "Gaurav Tiwari",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc && chmod +x build/src/index.js",
+    "prepare": "npm run build",
+    "dev": "npx tsx src/index.ts",
+    "watch": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "fetch-cookie": "^3.1.0",
+    "node-fetch": "^3.3.2",
+    "tough-cookie": "^5.1.2",
+    "zod": "^3.24.2",
+    "zod-to-json-schema": "^3.24.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/tough-cookie": "^4.0.5",
+    "typescript": "^5.8.2",
+    "vitest": "^2.1.9"
+  },
+  "keywords": [
+    "mcp",
+    "testrail",
+    "test-management",
+    "ai",
+    "claude",
+    "model-context-protocol"
+  ]
+}

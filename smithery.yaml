@@ -1,0 +1,40 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - testrailUrl
+      - testrailEmail
+    properties:
+      testrailUrl:
+        type: string
+        description: "TestRail instance URL (e.g. https://mycompany.testrail.com)"
+      testrailEmail:
+        type: string
+        description: "TestRail user email"
+      testrailApiKey:
+        type: string
+        description: "TestRail API key (recommended, required for SSO/SAML)"
+      testrailPassword:
+        type: string
+        description: "TestRail password (alternative to API key)"
+      testrailToolsets:
+        type: string
+        description: "Comma-separated toolsets to enable (default: core toolsets, use 'all' for everything)"
+      testrailReadOnlyMode:
+        type: string
+        description: "Set to 'true' to expose only read operations"
+  commandFunction:
+    |-
+    (config) => ({
+      command: 'node',
+      args: ['build/src/index.js'],
+      env: {
+        TESTRAIL_URL: config.testrailUrl,
+        TESTRAIL_EMAIL: config.testrailEmail,
+        TESTRAIL_API_KEY: config.testrailApiKey || '',
+        TESTRAIL_PASSWORD: config.testrailPassword || '',
+        TESTRAIL_TOOLSETS: config.testrailToolsets || '',
+        TESTRAIL_READ_ONLY_MODE: config.testrailReadOnlyMode || ''
+      }
+    })
